@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Try colours</title>
+<style>
+  :root { --ink:#1f1630; --bg:#faf7f2; --accent:#e5326b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:10px 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; flex:1; min-width:180px; }
+  header a { color:var(--ink); font-size:14px; }
+  .meta { font-size:13px; opacity:.75; }
+  .wrap { max-width:820px; margin:0 auto; padding:0 10px 30px; }
+  .stage { background:#fff; border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,.08); padding:8px; }
+  canvas { width:100%; height:auto; display:block; touch-action:manipulation; cursor:crosshair; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; align-items:center; }
+  button, select { font:inherit; font-size:14px; padding:8px 12px; border-radius:8px; border:1px solid #d6cfe2; background:#fff; color:var(--ink); }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .swatches { display:flex; gap:8px; flex-wrap:wrap; }
+  .sw { width:38px; height:38px; border-radius:50%; border:2px solid rgba(0,0,0,.15); cursor:pointer; }
+  .sw.on { outline:3px solid var(--ink); outline-offset:2px; }
+  input[type=color] { width:44px; height:40px; border:none; background:none; padding:0; }
+  .nav { display:flex; justify-content:space-between; margin-top:12px; }
+  .hint { font-size:13px; opacity:.7; margin:6px 2px; }
+  @media print { body { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Loading…</h1>
+  <a id="back" href="#">All designs</a>
+</header>
+<div class="wrap">
+  <div class="meta" id="meta"></div>
+  <div class="bar">
+    <select id="pal" aria-label="Palette"></select>
+    <div class="swatches" id="sw"></div>
+    <input type="color" id="custom" value="#e5326b" title="Pick any colour">
+  </div>
+  <p class="hint">Tap any space to fill it. Tap again with another colour to change it.</p>
+  <div class="stage"><canvas id="cv" oncontextmenu="return false"></canvas></div>
+  <div class="bar">
+    <button id="undo">Undo</button>
+    <button id="reset">Start over</button>
+    <button id="save" class="primary">Save colour plan (preview)</button>
+  </div>
+  <div class="nav"><button id="prev">&larr; Previous</button><button id="next">Next &rarr;</button></div>
+</div>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const slug = q.get("b"); let d = parseInt(q.get("d") || "1", 10);
+  const books = await (await fetch("books.json")).json();
+  const book = books[slug];
+  if (!book) { document.getElementById("title").textContent = "Book not found"; return; }
+  const total = book.designs.length;
+  d = Math.min(Math.max(1, d), total);
+  const pad = n => String(n).padStart(2, "0");
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d", { willReadFrequently: true });
+  let base, lum, W, H, undo = [], color = book.palettes[0].colors[0];
+
+  document.getElementById("back").href = "b.html?b=" + encodeURIComponent(slug);
+  // palettes
+  const pal = document.getElementById("pal"), swb = document.getElementById("sw");
+  book.palettes.forEach((p, i) => { const o = document.createElement("option"); o.value = i; o.textContent = p.name; pal.appendChild(o); });
+  function drawSwatches() {
+    swb.innerHTML = "";
+    book.palettes[pal.value].colors.forEach(c => {
+      const s = document.createElement("div"); s.className = "sw" + (c === color ? " on" : ""); s.style.background = c;
+      s.onclick = () => { color = c; drawSwatches(); }; swb.appendChild(s);
+    });
+  }
+  pal.onchange = () => { color = book.palettes[pal.value].colors[0]; drawSwatches(); };
+  document.getElementById("custom").oninput = e => { color = e.target.value; drawSwatches(); };
+  drawSwatches();
+
+  function load() {
+    const info = book.designs[d - 1];
+    document.title = book.title + " – Design " + pad(d);
+    document.getElementById("title").textContent = book.title + " · Design " + pad(d);
+    document.getElementById("meta").textContent = `${info.level} · about ${info.mins} min · ${info.spaces} spaces`;
+    history.replaceState(null, "", `?b=${encodeURIComponent(slug)}&d=${d}`);
+    const img = new Image();
+    img.onload = () => {
+      W = cv.width = img.naturalWidth; H = cv.height = img.naturalHeight;
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H); ctx.drawImage(img, 0, 0);
+      base = ctx.getImageData(0, 0, W, H);
+      lum = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) lum[i] = base.data[i * 4];
+      const saved = localStorageGet(key());
+      if (saved) { const s = new Image(); s.onload = () => ctx.drawImage(s, 0, 0); s.src = saved; }
+      undo = [];
+    };
+    img.src = `${slug}/p/${pad(d)}.png`;
+  }
+  const key = () => `cb:${slug}:${d}`;
+  function localStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+
+  function fill(x, y) {
+    const LINE = 110;
+    let i0 = y * W + x;
+    if (lum[i0] < LINE) return;
+    const img = ctx.getImageData(0, 0, W, H);
+    undo.push(img); if (undo.length > 25) undo.shift();
+    const out = ctx.getImageData(0, 0, W, H), px = out.data;
+    const [r, g, b] = hex(color);
+    const seen = new Uint8Array(W * H), stack = [i0]; seen[i0] = 1;
+    while (stack.length) {
+      const i = stack.pop(), k = lum[i] / 255;
+      px[i * 4] = r * k; px[i * 4 + 1] = g * k; px[i * 4 + 2] = b * k;
+      const cx = i % W;
+      const nb = [cx > 0 ? i - 1 : -1, cx < W - 1 ? i + 1 : -1, i - W, i + W];
+      for (const j of nb) if (j >= 0 && j < W * H && !seen[j] && lum[j] >= LINE) { seen[j] = 1; stack.push(j); }
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+  cv.addEventListener("click", e => {
+    const r = cv.getBoundingClientRect();
+    const x = Math.floor((e.clientX - r.left) * W / r.width), y = Math.floor((e.clientY - r.top) * H / r.height);
+    fill(x, y); localStorageSet(key(), cv.toDataURL("image/png"));
+  });
+  document.getElementById("undo").onclick = () => { const u = undo.pop(); if (u) { ctx.putImageData(u, 0, 0); localStorageSet(key(), cv.toDataURL()); } };
+  document.getElementById("reset").onclick = () => { undo.push(ctx.getImageData(0, 0, W, H)); ctx.putImageData(base, 0, 0); localStorageSet(key(), cv.toDataURL()); };
+  document.getElementById("save").onclick = () => { const a = document.createElement("a"); a.download = `${slug}-design-${pad(d)}-colour-plan.png`; a.href = cv.toDataURL("image/png"); a.click(); };
+  document.getElementById("prev").onclick = () => { if (d > 1) { d--; load(); } };
+  document.getElementById("next").onclick = () => { if (d < total) { d++; load(); } };
+  load();
+})();
+</script>
+</body>
+</html>

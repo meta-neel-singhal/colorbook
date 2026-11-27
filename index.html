@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coloring Book Companion</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#faf7f2;color:#1f1630}.wrap{max-width:800px;margin:0 auto;padding:24px 16px}
+a{display:block;background:#fff;padding:14px 16px;border-radius:12px;margin:10px 0;color:inherit;text-decoration:none;box-shadow:0 1px 5px rgba(0,0,0,.07)}small{opacity:.7}</style></head>
+<body><div class="wrap"><h1>Coloring Book Companion</h1><p>Pick your book to test colour ideas on any design.</p><div id="l"></div></div>
+<script>fetch("books.json").then(r=>r.json()).then(b=>{const l=document.getElementById("l");Object.entries(b).forEach(([k,v])=>{const a=document.createElement("a");a.href="b.html?b="+encodeURIComponent(k);a.innerHTML=`<b>${v.title}</b><br><small>${v.subtitle} · ${v.designs.length} designs</small>`;l.appendChild(a);});});</script>
+</body></html>
