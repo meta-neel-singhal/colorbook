@@ -30,7 +30,7 @@
 <script>
 (async function () {
   const slug = new URLSearchParams(location.search).get("b");
-  const book = (await (await fetch("books.json")).json())[slug];
+  const book = (await (await fetch("books.json", { cache: "no-cache" })).json())[slug];
   if (!book) { document.getElementById("t").textContent = "Book not found"; return; }
   document.title = book.title;
   document.getElementById("t").textContent = book.title;

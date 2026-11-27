@@ -52,7 +52,7 @@
 (async function () {
   const q = new URLSearchParams(location.search);
   const slug = q.get("b"); let d = parseInt(q.get("d") || "1", 10);
-  const books = await (await fetch("books.json")).json();
+  const books = await (await fetch("books.json", { cache: "no-cache" })).json();
   const book = books[slug];
   if (!book) { document.getElementById("title").textContent = "Book not found"; return; }
   const total = book.designs.length;
