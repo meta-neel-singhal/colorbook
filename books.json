@@ -276,5 +276,283 @@
     "spaces": 464
    }
   ]
+ },
+ "draw-rangoli": {
+  "title": "How to Draw Rangoli",
+  "subtitle": "30 Designs, Step by Step",
+  "palettes": [
+   {
+    "name": "Diwali Night",
+    "colors": [
+     "#F7A600",
+     "#E5326B",
+     "#1FA39A",
+     "#FFD447",
+     "#F26B1D",
+     "#8E44AD",
+     "#FFF3D6"
+    ]
+   },
+   {
+    "name": "Pongal Sunrise",
+    "colors": [
+     "#FFB627",
+     "#FF7F11",
+     "#D62828",
+     "#F6E7CB",
+     "#2A9D8F",
+     "#264653",
+     "#FFFFFF"
+    ]
+   },
+   {
+    "name": "Onam Pookalam",
+    "colors": [
+     "#FFD60A",
+     "#FF9F1C",
+     "#E63946",
+     "#FFFFFF",
+     "#2B9348",
+     "#80B918",
+     "#9D4EDD"
+    ]
+   },
+   {
+    "name": "Peacock",
+    "colors": [
+     "#003F5C",
+     "#0B7A75",
+     "#14B8A6",
+     "#1D4ED8",
+     "#7C3AED",
+     "#A3E635",
+     "#FACC15"
+    ]
+   },
+   {
+    "name": "Lotus Pond",
+    "colors": [
+     "#F9A8D4",
+     "#EC4899",
+     "#BE185D",
+     "#86EFAC",
+     "#22C55E",
+     "#FDE68A",
+     "#FFFFFF"
+    ]
+   }
+  ],
+  "designs": [
+   {
+    "n": 1,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 110
+   },
+   {
+    "n": 2,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 133
+   },
+   {
+    "n": 3,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 121
+   },
+   {
+    "n": 4,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 159
+   },
+   {
+    "n": 5,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 160
+   },
+   {
+    "n": 6,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 146
+   },
+   {
+    "n": 7,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 114
+   },
+   {
+    "n": 8,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 146
+   },
+   {
+    "n": 9,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 162
+   },
+   {
+    "n": 10,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 157
+   },
+   {
+    "n": 11,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 20,
+    "spaces": 193
+   },
+   {
+    "n": 12,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 25,
+    "spaces": 259
+   },
+   {
+    "n": 13,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 20,
+    "spaces": 196
+   },
+   {
+    "n": 14,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 20,
+    "spaces": 203
+   },
+   {
+    "n": 15,
+    "level": "Easy",
+    "dots": 1,
+    "mins": 15,
+    "spaces": 160
+   },
+   {
+    "n": 16,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 20,
+    "spaces": 203
+   },
+   {
+    "n": 17,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 30,
+    "spaces": 289
+   },
+   {
+    "n": 18,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 25,
+    "spaces": 227
+   },
+   {
+    "n": 19,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 20,
+    "spaces": 211
+   },
+   {
+    "n": 20,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 25,
+    "spaces": 229
+   },
+   {
+    "n": 21,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 30,
+    "spaces": 289
+   },
+   {
+    "n": 22,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 35,
+    "spaces": 331
+   },
+   {
+    "n": 23,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 20,
+    "spaces": 219
+   },
+   {
+    "n": 24,
+    "level": "Medium",
+    "dots": 2,
+    "mins": 25,
+    "spaces": 266
+   },
+   {
+    "n": 25,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 35,
+    "spaces": 338
+   },
+   {
+    "n": 26,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 35,
+    "spaces": 371
+   },
+   {
+    "n": 27,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 40,
+    "spaces": 388
+   },
+   {
+    "n": 28,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 30,
+    "spaces": 308
+   },
+   {
+    "n": 29,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 40,
+    "spaces": 405
+   },
+   {
+    "n": 30,
+    "level": "Detailed",
+    "dots": 3,
+    "mins": 30,
+    "spaces": 314
+   }
+  ]
  }
 }
